@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrionSpace | Tecnologia e Exploração Aeroespacial</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-user-astronaut"></i> Orion<span>Space</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#novidades">Novidades</a></li>
+                <li><a href="#foguetes">Foguetes</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>O Futuro Além da Órbita</h1>
+            <p>Desenvolvendo a próxima geração de propulsores e sistemas de exploração para conectar a humanidade ao cosmos.</p>
+            <div class="hero-buttons">
+                <a href="#novidades" class="btn-primary">Explorar Novidades</a>
+                <a href="#foguetes" class="btn-secondary">Nossa Frota</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="novidades" class="content-section">
+        <div class="container">
+            <h2>Hub de Inovação & Foguetes</h2>
+            <p class="section-subtitle">Acompanhe em tempo real os avanços e missões da OrionSpace</p>
+            
+            <div class="cards-grid">
+                <div class="card" id="foguetes">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=80&w=800" alt="Foguete Orion Heavy">
+                        <span class="badge">Foguetes</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Lançador Orion Heavy v3</h3>
+                        <p>Nosso propulsor reutilizável de carga pesada concluiu com sucesso os testes de estática no deserto.</p>
+                        <button class="btn-card" onclick="verDetalhes('Orion Heavy v3', 'O Orion Heavy v3 conta com 27 motores de alto rendimento e capacidade para 50 toneladas em órbita baixa.')">Acessar Detalhes</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800" alt="Constelação de Satélites">
+                        <span class="badge">Missões</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Rede de Satélites Órion-Net</h3>
+                        <p>Mais 40 microssatélites foram inseridos em órbita sincronizada para expandir a rede global de telemetria.</p>
+                        <button class="btn-card" onclick="verDetalhes('Órion-Net', 'A constelação atingiu a marca de 200 satélites ativos, cobrindo áreas remotas com latência abaixo de 15ms.')">Acessar Detalhes</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800" alt="Exploração de Marte">
+                        <span class="badge">Futuro</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Módulo de Pouso Ares</h3>
+                        <p>A OrionSpace revelou o design do novo módulo autônomo focado em pousos precisos em solo arenoso.</p>
+                        <button class="btn-card" onclick="verDetalhes('Módulo Ares', 'O Módulo Ares utiliza inteligência artificial geográfica para desviar de rochas nos últimos 100 metros de descida.')">Acessar Detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contact-section">
+        <div class="contact-card">
+            <h2>Central de Feedback OrionSpace</h2>
+            <p>Seus comentários, dúvidas e propostas chegam diretamente na nossa mesa de engenharia.</p>
+            
+            <form id="orionContactForm" action="https://formspree.io/f/XXXXXX" method="POST">
+                <div class="input-group">
+                    <label for="name">Nome / Empresa</label>
+                    <input type="text" id="name" name="name" placeholder="Ex: João Silva ou SpaceCorp" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">E-mail para Retorno</label>
+                    <input type="email" id="email" name="_replyto" placeholder="seu-email@dominio.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="message">Comentário ou Sugestão</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Digite aqui sua mensagem sobre nossas novidades ou foguetes..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span id="btnText">Enviar Mensagem</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+
+            <div id="formStatus" class="status-box"></div>
+        </div>
+    </section>
+
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharModal()">&times;</span>
+            <h2 id="modalTitle">Título da Novidade</h2>
+            <p id="modalBody">Conteúdo detalhado aqui...</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 OrionSpace Aeroespace. Hospedado via GitHub Pages. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
